@@ -5,19 +5,23 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
+    sensor_pkg = 'sick_scan2'
+    sensor_params = 'livox_ros2_params.yaml'
+    node_name = 'sick_generic_caller'
+
     ld = LaunchDescription()
     config = os.path.join(
-        get_package_share_directory('sick_scan2'),
+        get_package_share_directory(sensor_pkg),
         'config',
-        'sick_tim_5xx.yaml'
+        sensor_params
         )
 
-    node=Node(
+    sensor_node =Node(
         package='sick_scan2',
-        name = 'sick_scan2', # 'sick_scan2_tim_5xx', # For compatibility with ros versions previous to foxy, node name changed to sick_scan2 for all supported scanner. The type of scanner is configured by scanner_name in the yaml config file.
-        node_executable='sick_generic_caller',       # ROS versions eloquent and earlier require "node_executable", ROS foxy and later use "executable".
-        # executable='sick_generic_caller',          # Please use executable='sick_generic_caller', if ROS2 can't launch sick_generic_caller.
+        node_executable=node_name,
         output='screen',
         parameters = [config]
     )
-    ld.add_action(node)
+    
+    ld.add_action(sensor_node )
+    return ld
