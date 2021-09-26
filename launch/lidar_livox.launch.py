@@ -5,23 +5,24 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    sensor_pkg = 'ucsd_robo_car_aws_deepracer'
+    sensor_pkg = 'ucsd_robocar_sensor_pkg'
+    livox_launch = 'livox.launch.py'
+    rp_launch = 'rp.launch.py'
+    bpearl_launch = 'bpearl.launch.py'
+
     ld = LaunchDescription()
-    config = os.path.join(
-        get_package_share_directory(sensor_pkg),
-        'config',
-        'deepracer_config.yaml')
-
-    lane_detection_node = Node(
-        package=sensor_pkg,
-        executable='lane_detection_node',
-        parameters=[config])
-
-    lane_guidance_node = Node(
-        package=sensor_pkg,
-        executable='lane_guidance_node',
-        parameters=[config])
-
-    ld.add_action(lane_detection_node)
-    ld.add_action(lane_guidance_node)
+    launch.actions.DeclareLaunchArgument(
+            'test',
+            default_value='different_default_value',
+            description='test arg that overlaps arg in included file',
+            ),
+        LogInfo(msg=[
+            'Including launch file located at: ', 
+            ThisLaunchFileDir(), 
+            livox_launch]),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource([ThisLaunchFileDir(), 
+            livox_launch]),
+            launch_arguments={'node_name': 'bar'}.items(),
+        )
     return ld
