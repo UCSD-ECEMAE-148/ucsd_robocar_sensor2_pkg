@@ -5,23 +5,22 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    sensor_pkg = 'ucsd_robo_car_aws_deepracer'
+    sensor_pkg = 'rplidar_ros'
+    sensor_params = 'rp_params.yaml'
+    node_name = 'rplidarNode'
+
     ld = LaunchDescription()
     config = os.path.join(
         get_package_share_directory(sensor_pkg),
         'config',
-        'deepracer_config.yaml')
+        rp_ros2_params)
 
-    lane_detection_node = Node(
+    sensor_node = Node(
         package=sensor_pkg,
-        executable='lane_detection_node',
-        parameters=[config])
+        executable=node_name,
+        output='screen',
+        parameters=[config]
+        )
 
-    lane_guidance_node = Node(
-        package=sensor_pkg,
-        executable='lane_guidance_node',
-        parameters=[config])
-
-    ld.add_action(lane_detection_node)
-    ld.add_action(lane_guidance_node)
+    ld.add_action(sensor_node)
     return ld
