@@ -1,20 +1,24 @@
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
+from launch.actions import IncludeLaunchDescription, GroupAction
+from launch.substitutions import LaunchConfiguration
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import ThisLaunchFileDir
 from launch_ros.actions import Node
-
+from launch_ros.actions import PushRosNamespace
 
 def generate_launch_description():
-    sensor_pkg = 'sick_scan2'
-    node_name = 'sick_generic_caller'
+    some_package = 'sick_scan2'
+    some_launch = 'sick_tim_5xx.launch.py'
 
     ld = LaunchDescription()
-    sensor_node =Node(
-        package=sensor_pkg,
-        node_executable=node_name,
-        output='screen',
-        parameters = [config]
-    )
-    
-    ld.add_action(sensor_node )
+    counter_launch = IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                os.path.join(
+                    get_package_share_directory(some_package),
+                    some_launch)
+            )
+        )
+    ld.add_action(counter_launch)
     return ld
