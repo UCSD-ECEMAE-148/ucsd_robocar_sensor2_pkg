@@ -12,13 +12,19 @@ def generate_launch_description():
     some_package = 'sick_scan2'
     some_launch = 'sick_tim_5xx.launch.py'
 
+def generate_launch_description():
     ld = LaunchDescription()
-    counter_launch = IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                os.path.join(
-                    get_package_share_directory(some_package),
-                    some_launch)
-            )
+    config = os.path.join(
+        get_package_share_directory('ucsd_robocar_sensor_pkg'),
+        'config',
+        'sick_tim_5xx.yaml'
         )
-    ld.add_action(counter_launch)
+
+    node=Node(
+        package='sick_scan2',
+        node_executable='sick_generic_caller',
+        output='screen',
+        parameters = [config]
+    )
+    ld.add_action(node)
     return ld
