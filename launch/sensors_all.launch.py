@@ -8,12 +8,16 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    some_launch = '/some_launch_file.launch.py'
+    some_package = 'counter_package'
+    some_launch = 'counter_package_launch_file.launch.py'
 
     ld = LaunchDescription()
     counter_launch = IncludeLaunchDescription(
-            PythonLaunchDescriptionSource([ThisLaunchFileDir(), 
-            some_launch])
+        PythonLaunchDescriptionSource(
+            os.path.join(
+                get_package_share_directory(some_package),
+                some_launch)
+        )
     )
     ld.add_action(counter_launch)
-    return ld  
+    return ld 
