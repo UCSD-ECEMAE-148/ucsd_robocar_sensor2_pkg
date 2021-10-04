@@ -6,7 +6,6 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     sensor_pkg = 'rslidar_sdk'
-    sensor_params = 'livox_ros2_params.yaml'
     node_name = 'rslidar_sdk_node'
 
     ld = LaunchDescription()
