@@ -8,21 +8,23 @@ from launch.substitutions import ThisLaunchFileDir
 from launch_ros.actions import Node
 from launch_ros.actions import PushRosNamespace
 
-def generate_launch_description():
-    some_package = 'sick_scan2'
-    some_launch = 'sick_tim_5xx.launch.py'
 
 def generate_launch_description():
+    sensor_pkg = 'ucsd_robocar_sensor_pkg'
+    some_package = 'sick_scan2'
+    some_node = 'sick_tim_5xx.launch.py'
+    some_config = 'sick_tim_5xx.yaml'
+
     ld = LaunchDescription()
     config = os.path.join(
-        get_package_share_directory('ucsd_robocar_sensor_pkg'),
+        get_package_share_directory(sensor_pkg),
         'config',
-        'sick_tim_5xx.yaml'
+        some_config
         )
 
     node=Node(
-        package='sick_scan2',
-        node_executable='sick_generic_caller',
+        package=some_package,
+        node_executable=some_node,
         output='screen',
         parameters = [config]
     )
