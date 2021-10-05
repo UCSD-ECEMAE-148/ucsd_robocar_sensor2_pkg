@@ -8,14 +8,12 @@ from launch.substitutions import ThisLaunchFileDir
 from launch_ros.actions import Node
 from launch_ros.actions import PushRosNamespace
 
+
 def generate_launch_description():
     sensor_pkg = 'ucsd_robocar_sensor_pkg'
     some_package = 'rplidar_ros'
     some_node = 'rplidar_composition'    
     sensor_params = 'rp_lidar.yaml'
-
-
-def generate_launch_description():
     config = os.path.join(
         get_package_share_directory(sensor_pkg),
         'config',
