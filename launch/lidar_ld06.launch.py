@@ -13,12 +13,12 @@ def generate_launch_description():
     sensor_pkg = 'ucsd_robocar_sensor_pkg'
     some_package = 'ldlidar'
     some_node = 'ldlidar'    
-    sensor_params = 'ld06.yaml'
+    some_config = 'ld06.yaml'
 
     config = os.path.join(
         get_package_share_directory(sensor_pkg),
         'config',
-        sensor_params
+        some_config
         )
 
      sensor_node=Node(
