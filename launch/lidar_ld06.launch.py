@@ -15,6 +15,7 @@ def generate_launch_description():
     some_node = 'ldlidar'    
     some_config = 'ld06.yaml'
 
+    ld = LaunchDescription()
     config = os.path.join(
         get_package_share_directory(sensor_pkg),
         'config',
