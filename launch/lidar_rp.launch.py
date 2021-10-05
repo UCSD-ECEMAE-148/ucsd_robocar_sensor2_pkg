@@ -14,6 +14,8 @@ def generate_launch_description():
     some_package = 'rplidar_ros'
     some_node = 'rplidar_composition'    
     some_config = 'rp_lidar.yaml'
+
+    ld = LaunchDescription()
     config = os.path.join(
         get_package_share_directory(sensor_pkg),
         'config',
