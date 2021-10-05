@@ -13,11 +13,11 @@ def generate_launch_description():
     sensor_pkg = 'ucsd_robocar_sensor_pkg'
     some_package = 'rplidar_ros'
     some_node = 'rplidar_composition'    
-    sensor_params = 'rp_lidar.yaml'
+    some_config = 'rp_lidar.yaml'
     config = os.path.join(
         get_package_share_directory(sensor_pkg),
         'config',
-        sensor_params
+        some_config
         )
 
      sensor_node=Node(
