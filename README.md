@@ -6,9 +6,9 @@
   - [**Config**](#config)
     - [ld06](#ld06)
     - [livox_lidar_config](#livox_lidar_config)
-    - [my_razor](#my_razor)
     - [rp_lidar](#rp_lidar)
     - [sick_tim_5xx](#sick_tim_5xx)
+    - [my_razor](#my_razor)
   - [**Nodes**](#nodes)
     - [webcam_node](#webcam_node)
   - [**Topics**](#topics)
@@ -22,8 +22,46 @@
     - [lidar_livox](#lidar_livox)
     - [lidar_rp](#lidar_rp)
     - [lidar_sicktim](#lidar_sicktim)
-    - [camera_intel455](#camera-navigation-calibration-launch)
     - [imu_artemis](#imu_artemis)
+    - [camera_intel455](#camera-navigation-calibration-launch)
+
+<div align="center">
+
+## Config
+
+</div>
+
+### **ld06**
+
+Associated file: **ld06.yaml**
+
+Parmater file used in the [lidar_ld06](#lidar_ld06) launch file and is intended to be modified if needed.
+
+### **livox_lidar_config**
+
+Associated file: **livox_lidar_config.json**
+
+Parmater file used in the [lidar_livox](#lidar_livox) launch file and is intended to be modified if needed.
+
+
+### **rp_lidar**
+
+Associated file: **rp_lidar.yaml**
+
+Parmater file used in the [lidar_rp](#lidar_rp) launch file and is intended to be modified if needed.
+
+### **sick_tim_5xx**
+
+Associated file: **sick_tim_5xx.yaml**
+
+Parmater file used in the [lidar_sicktim](#lidar_sicktim) launch file and is intended to be modified if needed.
+
+### **my_razor**
+
+Associated file: **my_razor.yaml**
+
+Parmater file used in the [imu_artemis](#imu_artemis) launch file and is intended to be modified if needed.
+
 
 <div align="center">
 
@@ -81,15 +119,57 @@ so it can be passed through the ROS topic message structure.
 
 #### **lidar_bpearl**
 
+Associated file: **lidar_bpearl.launch.py**
+
+Launch file that will start the bpearl node provided by manufacturer.
+
+Here is a link to the manufactures official Node: <a href="https://github.com/RoboSense-LiDAR/rslidar_sdk" >bpearl node</a>
+
 #### **lidar_ld06**
+
+Associated file: **lidar_ld06.launch.py**
+
+Launch file that will start the bpearl node provided by manufacturer but with the configuration specified in the [ld06](#ld06) config file.
+
+Here is a link to the manufactures official Node: <a href="https://github.com/linorobot/ldlidar/tree/ros2" >ld06 node</a>
 
 #### **lidar_livox**
 
+Associated file: **lidar_livox.launch.py**
+
+Launch file that will start the bpearl node provided by manufacturer but with the configuration specified in the [livox_lidar_config](#livox_lidar_config) config file.
+
+Here is a link to the manufactures official Node: <a href="https://github.com/Livox-SDK/livox_ros2_driver" >livox node</a>
+
 #### **lidar_rp**
+
+Associated file: **lidar_rp.launch.py**
+
+Launch file that will start the bpearl node provided by manufacturer but with the configuration specified in the [rp_lidar](#rp_lidar) config file.
+
+Here is a link to the manufactures official Node: <a href="https://github.com/youngday/rplidar_ros2" >rp node</a>
 
 #### **lidar_sicktim**
 
-#### **camera_intel455**
+Associated file: **lidar_sicktim.launch.py**
+
+Launch file that will start the bpearl node provided by manufacturer but with the configuration specified in the [sick_tim_5xx](#sick_tim_5xx) config file. 
+
+Here is a link to the manufactures official Node: <a href="https://github.com/SICKAG/sick_scan2" >sicktim node</a>
 
 #### **imu_artemis**
+
+Associated file: **imu_artemis.launch.py**
+
+Launch file that will start the bpearl node provided by manufacturer but with the configuration specified in the [my_razor](#my_razor) config file. 
+
+Here is a link to the manufactures official Node: <a href="https://github.com/ENSTABretagneRobotics/razor_imu_9dof" >imu node</a>
+
+#### **camera_intel455**
+
+Associated file: **camera_intel455.launch.py**
+
+Launch file that will start the bpearl node provided by manufacturer.
+
+Here is a link to the manufactures official Node: <a href="https://github.com/intel/ros2_intel_realsense" >intel455 node</a>
 
