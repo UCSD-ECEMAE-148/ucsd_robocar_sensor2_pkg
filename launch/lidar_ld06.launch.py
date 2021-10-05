@@ -8,17 +8,25 @@ from launch.substitutions import ThisLaunchFileDir
 from launch_ros.actions import Node
 from launch_ros.actions import PushRosNamespace
 
-def generate_launch_description():
-    some_package = 'ldlidar'
-    some_launch = 'ldlidar.launch.py'
 
-    ld = LaunchDescription()
-    counter_launch = IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                os.path.join(
-                    get_package_share_directory(some_package),
-                    some_launch)
-            )
+def generate_launch_description():
+    sensor_pkg = 'ucsd_robocar_sensor_pkg'
+    some_package = 'ldlidar'
+    some_node = 'ldlidar'    
+    sensor_params = 'ld06.yaml'
+
+    config = os.path.join(
+        get_package_share_directory(sensor_pkg),
+        'config',
+        sensor_params
         )
-    ld.add_action(counter_launch)
+
+     sensor_node=Node(
+            node_executable=some_node,
+            package=some_package,
+            output='screen',
+            parameters=[config],
+        )
+    ld.add_action(sensor_node)
+
     return ld
