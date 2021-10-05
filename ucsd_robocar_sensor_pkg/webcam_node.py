@@ -5,7 +5,7 @@ from cv_bridge import CvBridge
 import cv2
 
 CAMERA_NODE_NAME = 'webcam_node'
-CAMERA_TOPIC_NAME = '/camera_rgb'
+CAMERA_TOPIC_NAME = '/camera/color/image_raw'
 
 
 class ImagePublisher(Node):
