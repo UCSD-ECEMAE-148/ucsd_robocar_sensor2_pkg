@@ -43,7 +43,6 @@ Associated file: **livox_lidar_config.json**
 
 Parmater file used in the [lidar_livox](#lidar_livox) launch file and is intended to be modified if needed.
 
-
 ### **rp_lidar**
 
 Associated file: **rp_lidar.yaml**
@@ -75,7 +74,7 @@ Parmater file used in the [imu_artemis](#imu_artemis) launch file and is intende
 Associated file: **webcam_node.py**
 
 Associated Topics:
-- Publishes to the [camera](#camera)
+- Publishes to the [camera](#camera) topic
 
 This node simply reads from the camera with cv2's interface and publishes the image to the
 [camera](#camera) topic. Before publishing, the image is reformatted from the cv image format
