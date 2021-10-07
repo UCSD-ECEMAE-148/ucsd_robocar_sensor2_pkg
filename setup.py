@@ -25,7 +25,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'webcam_node = ucsd_robocar_sensor_pkg.throttle_and_steering_node:main'
+            'webcam_node = ucsd_robocar_sensor2_pkg.webcam_node:main'
         ],
     },
 )
