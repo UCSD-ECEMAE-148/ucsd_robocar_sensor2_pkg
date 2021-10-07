@@ -19,14 +19,13 @@ def generate_launch_description():
     config = os.path.join(
         get_package_share_directory(sensor_pkg),
         'config',
-        some_config
-        )
+        some_config)
 
     sensor_node=Node(
-            node_executable=some_node,
-            package=some_package,
-            output='screen',
-            parameters=[config]
-            )
+        node_executable=some_node,
+        package=some_package,
+        output='screen',
+        parameters=[config])
+    
     ld.add_action(sensor_node)
     return ld
