@@ -10,7 +10,7 @@ from launch_ros.actions import PushRosNamespace
 
 
 def generate_launch_description():
-    sensor_pkg = 'ucsd_robocar_sensor_pkg'
+    sensor_pkg = 'ucsd_robocar_sensor2_pkg'
     some_package = 'sick_scan2'
     some_node = 'sick_generic_caller'
     some_config = 'sick_tim_5xx.yaml'
