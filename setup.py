@@ -1,6 +1,6 @@
 from setuptools import setup
 
-package_name = 'ucsd_robocar_sensor_pkg'
+package_name = 'ucsd_robocar_sensor2_pkg'
 
 setup(
     name=package_name,
