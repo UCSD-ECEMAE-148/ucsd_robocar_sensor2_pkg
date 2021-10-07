@@ -25,12 +25,12 @@ def generate_launch_description():
         some_config
         )
 
-     sensor_node=Node(
-            node_executable=some_node,
-            package=some_package,
-            output='screen',
-            parameters=[config],
-            remappings=[(original_topic_name,new_topic_name)]
+    sensor_node=Node(
+        node_executable=some_node,
+        package=some_package,
+        output='screen',
+        parameters=[config],
+        remappings=[(original_topic_name,new_topic_name)]
         )
     ld.add_action(sensor_node)
     return ld
