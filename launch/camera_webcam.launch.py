@@ -19,10 +19,10 @@ def generate_launch_description():
     ld = LaunchDescription()
 
     sensor_node=Node(
-            package=sensor_pkg,
-            node_executable=some_node,
-            output='screen',
-            remappings=[(original_topic_name,new_topic_name)]
+        package=sensor_pkg,
+        node_executable=some_node,
+        output='screen',
+        remappings=[(original_topic_name,new_topic_name)]
         )
     ld.add_action(sensor_node)
     return ld
