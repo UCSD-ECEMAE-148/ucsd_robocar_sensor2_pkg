@@ -12,11 +12,15 @@ def generate_launch_description():
     some_package = 'realsense_ros2_camera'
     some_node = 'realsense_ros2_camera'
 
+    original_topic_name = '/camera/color/image_raw'
+    new_topic_name = LaunchConfiguration('topic_name', default=original_topic_name)
+
     ld = LaunchDescription()
     node=Node(
         package=some_package,
         node_executable=some_node,
-        output='screen'
+        output='screen',
+        remappings=[(original_topic_name,new_topic_name)]
     )
     ld.add_action(node)
     return ld
