@@ -15,6 +15,10 @@ def generate_launch_description():
     some_node = 'imu_node'    
     some_config = 'my_razor.yaml'
 
+    original_topic_name = 'imu'
+    new_topic_name = LaunchConfiguration('topic_name', default=original_topic_name)
+
+
     ld = LaunchDescription()
     config = os.path.join(
         get_package_share_directory(sensor_pkg),
@@ -27,7 +31,7 @@ def generate_launch_description():
             package=some_package,
             output='screen',
             parameters=[config],
+            remappings=[(original_topic_name,new_topic_name)]
         )
     ld.add_action(sensor_node)
-
     return ld
