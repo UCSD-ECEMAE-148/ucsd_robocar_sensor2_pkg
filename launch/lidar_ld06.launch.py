@@ -22,12 +22,11 @@ def generate_launch_description():
         some_config
         )
 
-     sensor_node=Node(
+    sensor_node=Node(
             node_executable=some_node,
             package=some_package,
             output='screen',
             parameters=[config],
         )
     ld.add_action(sensor_node)
-
     return ld
