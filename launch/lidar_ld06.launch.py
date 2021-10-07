@@ -26,7 +26,7 @@ def generate_launch_description():
             node_executable=some_node,
             package=some_package,
             output='screen',
-            parameters=[config],
-        )
+            parameters=[config]
+            )
     ld.add_action(sensor_node)
     return ld
