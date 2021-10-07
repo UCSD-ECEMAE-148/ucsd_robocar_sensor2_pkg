@@ -15,6 +15,9 @@ def generate_launch_description():
     some_node = 'sick_generic_caller'
     some_config = 'sick_tim_5xx.yaml'
 
+    original_topic_name = 'scan'
+    new_topic_name = LaunchConfiguration('topic_name', default=original_topic_name)
+
     ld = LaunchDescription()
     config = os.path.join(
         get_package_share_directory(sensor_pkg),
@@ -26,7 +29,8 @@ def generate_launch_description():
         package=some_package,
         node_executable=some_node,
         output='screen',
-        parameters = [config]
+        parameters = [config],
+        remappings=[(original_topic_name,new_topic_name)]
     )
     ld.add_action(node)
     return ld
