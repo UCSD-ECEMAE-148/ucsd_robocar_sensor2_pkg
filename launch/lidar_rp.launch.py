@@ -15,6 +15,9 @@ def generate_launch_description():
     some_node = 'rplidar_composition'    
     some_config = 'rp_lidar.yaml'
 
+    original_topic_name = 'scan'
+    new_topic_name = LaunchConfiguration('topic_name', default=original_topic_name)
+
     ld = LaunchDescription()
     config = os.path.join(
         get_package_share_directory(sensor_pkg),
@@ -27,6 +30,7 @@ def generate_launch_description():
             package=some_package,
             output='screen',
             parameters=[config],
+            remappings=[(original_topic_name,new_topic_name)]
         )
     ld.add_action(sensor_node)
     return ld
