@@ -17,7 +17,7 @@ class ImagePublisher(Node):
         # publish a message every 0.1 seconds
         self.frequency = 10
         self.timer_period = 1 / self.frequency
-        self.timer = self.create_timer(self.timer_period, self.timer_callback)  # Create the timer
+        self.timer = self.create_timer(self.timer_period, self.live_cam_feed)  # Create the timer
         self.cap = cv2.VideoCapture(0)  # Create a VideoCapture object
         self.bridge = CvBridge()
 
