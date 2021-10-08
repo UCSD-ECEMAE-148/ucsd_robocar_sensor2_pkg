@@ -1,8 +1,8 @@
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
-from cv_bridge import CvBridge
 import cv2
+from cv_bridge import CvBridge
 
 CAMERA_NODE_NAME = 'webcam_node'
 CAMERA_TOPIC_NAME = '/camera/color/image_raw'
