@@ -21,7 +21,7 @@ class ImagePublisher(Node):
         self.cap = cv2.VideoCapture(0)  # Create a VideoCapture object
         self.bridge = CvBridge()
 
-    def live_cam_feed(self, data):
+    def live_cam_feed(self):
         ret, frame = self.cap.read()
           
         if ret == True:
