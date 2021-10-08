@@ -27,7 +27,7 @@ class ImagePublisher(Node):
         if ret == True:
             self.camera_publisher.publish(self.bridge.cv2_to_imgmsg(frame))
             # Display the message on the console
-            self.get_logger().info('Publishing image frame')
+            # self.get_logger().info('Publishing image')
 
 
 def main(args=None):
