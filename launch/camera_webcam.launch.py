@@ -20,7 +20,7 @@ def generate_launch_description():
 
     sensor_node=Node(
         package=sensor_pkg,
-        node_executable=some_node,
+        executable=some_node,
         output='screen',
         remappings=[(original_topic_name,new_topic_name)]
         )
