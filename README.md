@@ -183,7 +183,7 @@ Here is a link to the manufactures official Node: <a href="https://github.com/in
 
 #### **Camera not working** 
 
-If while running [**calibration_node**](#calibration_node),[**camera navigation calibration**](#camera-navigation-calibration-launch) or [**camera navigation**](#camera_nav_launch_py) and if the cv2 windows do not open, then follow the procedure below to potentially resolve the issue.
+If while running <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_nav2_pkg#camera-navigation-calibration" >camera_nav_calibration_launch.py</a> or <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_nav2_pkg#camera-navigation" >camera_nav_launch.py</a> and if the cv2 windows do not open, then follow the procedure below to potentially resolve the issue.
 
 1. Check if host jetson can recognize the camera `lsusb`
 1. Check that the docker container can recognize the camera `lsusb`
@@ -191,6 +191,7 @@ If while running [**calibration_node**](#calibration_node),[**camera navigation 
 1. verify x-11 forwarding was setup `xclock` should result in an analog clocking popping up
 1. See if image feed is coming through in another application like cheese. (Enter `cheese` into terminal window)
 1. Check to see if the camera topic is publishing data `ros2 topic echo /camera/color/image_raw`
+1. Verify that the calibratrion values found in <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_nav2_pkg#camera-navigation-calibration" >camera_nav_calibration_launch.py</a> were loaded properly when running <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_nav2_pkg#camera-navigation" >camera_nav_launch.py</a> (Values will be printed to the terminal first when running the camera_nav_launch file) 
 1. Restart ROS2 daemon  `ros2 daemon stop` then `ros2 daemon start`
 1. Reboot if none of the above worked and try again `sudo reboot now`
 
