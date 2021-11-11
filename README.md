@@ -26,6 +26,7 @@
     - [camera_intel455](#camera-navigation-calibration-launch)
   - [**Troubleshooting**](#troubleshooting)
     - [Camera not working](#camera-not-working)
+    - [Lidar not working](#lidar-not-working)
 
 <div align="center">
 
