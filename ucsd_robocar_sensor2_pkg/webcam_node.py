@@ -33,10 +33,7 @@ class ImagePublisher(Node):
 def main(args=None):
     rclpy.init(args=args)
     image_publisher = ImagePublisher()
-    rclpy.spin(image_publisher)
-    image_publisher.destroy_node()
-    rclpy.shutdown()
-       try:
+    try:
         rclpy.spin(image_publisher)
         image_publisher.destroy_node()
         rclpy.shutdown()
