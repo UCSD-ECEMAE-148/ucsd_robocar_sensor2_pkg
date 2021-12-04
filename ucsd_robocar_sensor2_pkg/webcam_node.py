@@ -36,6 +36,17 @@ def main(args=None):
     rclpy.spin(image_publisher)
     image_publisher.destroy_node()
     rclpy.shutdown()
+       try:
+        rclpy.spin(image_publisher)
+        image_publisher.destroy_node()
+        rclpy.shutdown()
+    except KeyboardInterrupt:
+        print(f"\nShutting down {CAMERA_NODE_NAME}...")
+        # Kill cv2 windows and node
+        cv2.destroyAllWindows()
+        image_publisher.destroy_node()
+        rclpy.shutdown()
+        print(f"{CAMERA_NODE_NAME} shut down successfully.")
 
 
 if __name__ == '__main__':
