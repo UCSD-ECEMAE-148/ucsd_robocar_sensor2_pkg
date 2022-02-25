@@ -16,7 +16,7 @@ def generate_launch_description():
     intel_launch = IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 os.path.join(
-                    get_package_share_directory(some_package),
+                    get_package_share_directory(pkg_name),
                     'launch',
                     launch_file)
             )
