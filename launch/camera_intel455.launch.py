@@ -9,18 +9,18 @@ from launch_ros.actions import Node
 from launch_ros.actions import PushRosNamespace
 
 def generate_launch_description():
-    some_package = 'realsense_ros2_camera'
-    some_node = 'realsense_ros2_camera'
-
-    original_topic_name = '/camera/color/image_raw'
-    new_topic_name = LaunchConfiguration('topic_name', default=original_topic_name)
+    pkg_name = 'realsense2_camera'
+    launch_file = 'rs_launch.py'
 
     ld = LaunchDescription()
-    node=Node(
-        package=some_package,
-        node_executable=some_node,
-        output='screen',
-        remappings=[(original_topic_name,new_topic_name)]
-    )
-    ld.add_action(node)
+    intel_launch = IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                os.path.join(
+                    get_package_share_directory(some_package),
+                    'launch',
+                    launch_file)
+            )
+        )
+
+    ld.add_action(intel_launch)
     return ld
