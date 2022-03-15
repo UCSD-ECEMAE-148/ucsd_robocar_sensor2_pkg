@@ -101,18 +101,18 @@ so it can be passed through the ROS topic message structure.
 #### **camera**
 | Name       | Msg Type              | Info                                                       |
 | ---------- | --------------------- | ---------------------------------------------------------- |
-| /camera/color/image_raw | sensor_msgs.msg.Image | Image last read from USB camera image                      |
+| /camera/color/image_raw | sensor_msgs.msg.Image | Image last read from USB camera image         |
 
 #### **imu**
 | Name       | Msg Type              | Info                                                       |
 | ---------- | --------------------- | ---------------------------------------------------------- |
-| /imu    |   |  |
+| /imu    |   |sensor_msgs.msg.Imu  | Array containing orientation, angular and linear velocities
 
 
 #### **gps**
 | Name       | Msg Type              | Info                                                       |
 | ---------- | --------------------- | ---------------------------------------------------------- |
-|    |   |  |
+| /fix       | sensor_msgs/NavSatFix | Array containing latitude, longitude and altitude          |
 
 
 <div align="center">
