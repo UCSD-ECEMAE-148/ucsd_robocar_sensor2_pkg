@@ -1,4 +1,4 @@
-imu_node:
+/**:
   ros__parameters:
     ## USB port
     port: "/dev/ttyUSB0"
