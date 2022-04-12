@@ -23,6 +23,7 @@ def generate_launch_description():
         get_package_share_directory(sensor_pkg),
         'config',
         some_config)
+        
     sensor_node=Node(
         executable=some_node,
         package=some_package,

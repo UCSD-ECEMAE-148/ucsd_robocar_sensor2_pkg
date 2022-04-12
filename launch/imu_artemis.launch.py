@@ -18,20 +18,18 @@ def generate_launch_description():
     original_topic_name = 'imu'
     new_topic_name = LaunchConfiguration('topic_name', default=original_topic_name)
 
-
     ld = LaunchDescription()
     config = os.path.join(
         get_package_share_directory(sensor_pkg),
         'config',
-        some_config
-        )
+        some_config)
 
-     sensor_node=Node(
-            node_executable=some_node,
-            package=some_package,
-            output='screen',
-            parameters=[config],
-            remappings=[(original_topic_name,new_topic_name)]
-        )
+    sensor_node=Node(
+        node_executable=some_node,
+        package=some_package,
+        output='screen',
+        parameters=[config],
+        remappings=[(original_topic_name,new_topic_name)]
+    )
     ld.add_action(sensor_node)
     return ld
