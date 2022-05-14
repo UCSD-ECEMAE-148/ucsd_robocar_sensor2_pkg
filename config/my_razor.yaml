@@ -1,7 +1,7 @@
 /**:
   ros__parameters:
     ## USB port
-    port: "/dev/ttyUSB0"
+    port: "/dev/ttyUSB1"
     frame_id: "base_imu_link"
 
     ##### Calibration ####
