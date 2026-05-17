@@ -11,7 +11,7 @@ from launch_ros.actions import PushRosNamespace
 
 def generate_launch_description():
     sensor_pkg = 'multi_cam'
-    some_node = 'oakd_publisher' 
+    some_node = 'cams'
 
     original_topic_name = 'camera/color/image_0'
     new_topic_name = LaunchConfiguration('topic_name', default=original_topic_name)
