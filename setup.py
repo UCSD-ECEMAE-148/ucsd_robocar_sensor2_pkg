@@ -24,7 +24,11 @@ setup(
     maintainer_email='djnighti@ucsd.edu',
     description='TODO: Package description',
     license='TODO: License declaration',
-    tests_require=['pytest'],
+    extras_require={
+        'test': [
+            'pytest',
+        ],
+    },
     entry_points={
         'console_scripts': [
             'webcam_node = ucsd_robocar_sensor2_pkg.webcam_node:main'
